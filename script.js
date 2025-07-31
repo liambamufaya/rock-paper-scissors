@@ -15,3 +15,9 @@ function getComputerChoice(){
   }
 
 }
+
+// Function for getting the Human's choice
+function getHumanChoice(){
+    const choice = prompt("Enter your weapon")
+    return choice;
+}
