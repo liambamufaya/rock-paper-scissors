@@ -3,43 +3,65 @@ let humanScore = 0;
 let computerScore = 0;
 let rounds = 1;
 
+
+const p1 = document.createElement("p")
+const p2 = document.createElement("p")
+const p3  = document.createElement("p")
+const p4 = document.createElement("p")
+
 // Event Delegation
 const buttons = document.querySelector("#buttons")
 
 // Remove the buttons after the entire round
-buttons.addEventListener('click', (event)=>{
-  rounds ++
+buttons.addEventListener('click', ( )=>{
+  rounds++
+  const section = document.querySelector("#section")
+  const section2 = document.querySelector("#section2")
+  p1.textContent = 'HUMAN SCORE: ' + humanScore
+  p2.textContent = 'COMPUTER SCORE: ' + computerScore
+
+
+  section.appendChild(p1)
+  section.appendChild(p2)
+
+
+
+
+
+
+
   if (rounds === 6) {
     rock.remove()
     scissors.remove()
     paper.remove()
+
     if (humanScore > computerScore){
-  console.log("Game over.You've won the game!")
-}
-else if (humanScore == computerScore){
-  console.log("Game over. It's a tie!")
-}
-else{
-  console.log("Game over.You've lost the game!")
-}
-// Display the final scores
-console.log("COMPUTER: "  + computerScore)
-console.log("HUMAN: " + humanScore)
-  } 
-})
+    p4.textContent = "Game over. You've won the game"
+    section2.appendChild(p4)
+    }
+    else if (humanScore == computerScore){
+      p4.textContent = "Game over. Its a tie"
+       section2.appendChild(p4)
+    }
+    else{
+      p4.textContent = "Game over, You've lost the game"
+      section2.appendChild(p4)
+    }
+      } 
+  })
 
 // Function for getting computer choice
 function getComputerChoice(){
-  const random = Math.floor(Math.random()* 3);
-  if (random === 0){
-    return 'rock';
-  }
-  else if (random === 1){
-    return 'paper';
-  }
-  else{
-    return 'scissors';
-  }
+    const random = Math.floor(Math.random()* 3);
+    if (random === 0){
+      return 'rock';
+    }
+    else if (random === 1){
+      return 'paper';
+    }
+    else{
+      return 'scissors';
+    }
 
 }
 
@@ -50,54 +72,55 @@ const paper = document.querySelector("#paper")
 
 
 rock.addEventListener('click',()=>{
-  playRound('rock',getComputerChoice())
-})
+    playRound('rock',getComputerChoice())
+  })
 
-scissors.addEventListener('click',()=>{
-  playRound('scissors',getComputerChoice())
-})
+  scissors.addEventListener('click',()=>{
+    playRound('scissors',getComputerChoice())
+  })
 
-paper.addEventListener('click',()=>{
-  playRound('paper',getComputerChoice())
-} )
+  paper.addEventListener('click',()=>{
+    playRound('paper',getComputerChoice())
+  })
 
   // Function for playing a single round
   function playRound(humanChoice, computerChoice){
 
     if (humanChoice === computerChoice){
-      console.log("Computer chooses " + computerChoice)  
-        console.log("Its a tie!")
+        p3.textContent = "Computer chooses " + computerChoice
+      section.appendChild(p3)
 
       }
     else if (humanChoice.toLowerCase() ==="rock" && computerChoice === "scissors"){
-      console.log("Computer chooses " + computerChoice)  
-      console.log("You win! Rock beats scissors.")
+      p3.textContent = "Computer chooses " + computerChoice
+      section.appendChild(p3)
         humanScore++
       }
     else if (humanChoice.toLowerCase()=== "scissors" && computerChoice === "paper"){
-      console.log("Computer chooses " + computerChoice)
-      console.log("Computer chooses " + computerChoice)  
-        console.log("You win! Scissors beats paper." )
+       p3.textContent = "Computer chooses " + computerChoice
+       section.appendChild(p3)
         humanScore++
       }
     else if (humanChoice.toLowerCase() === "paper" && computerChoice === "rock"){
-      console.log("Computer chooses " + computerChoice)  
-        console.log("You win! Paper beats rock.")
+       p3.textContent = "Computer chooses " + computerChoice
+       section.appendChild(p3)
         humanScore ++
       }
     else if (humanChoice.toLowerCase() == "scissors" && computerChoice == "rock"){
-      console.log("Computer chooses " + computerChoice)  
-        console.log("You lose! Rock beats scissors.")
+       p3.textContent = "Computer chooses " + computerChoice
+       section.appendChild(p3)
         computerScore++
       }
     else if (humanChoice.toLowerCase()=== "paper" && computerChoice === "scissors"){
-      console.log("Computer chooses " + computerChoice)  
-        console.log("You lose! Scissors beats paper." )
+       p3.textContent = "Computer chooses " + computerChoice
+       section.appendChild(p3)
         computerScore++
       }
     else if (humanChoice.toLowerCase() === "rock" && computerChoice === "paper"){
-      console.log("Computer chooses " + computerChoice)  
-        console.log("You lose! Paper beats rock.")
+       p3.textContent = "Computer chooses " + computerChoice
+       section.appendChild(p3)
         computerScore++ 
       }
   }
+
+  
